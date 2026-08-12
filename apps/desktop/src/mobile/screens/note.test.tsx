@@ -39,6 +39,10 @@ vi.mock('@/mobile/incoming-backlinks', () => ({
   IncomingBacklinks: () => null,
 }))
 
+vi.mock('@/components/context-sidebar/mentor-section', () => ({
+  MentorSection: () => null,
+}))
+
 /**
  * Navigates to the note once (a real arrival, so the router's focus intent
  * is set exactly as a wiki-link tap would) and renders the screen the way

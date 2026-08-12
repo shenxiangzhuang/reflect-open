@@ -16,10 +16,18 @@ describe('TauriAgentSessionPersistence', () => {
     await persistence.create('session-1', '{"type":"noema.session"}')
     await persistence.append('session-1', '{"type":"message"}')
 
-    expect(callMock.mock.calls.map(([command]) => command)).toEqual([
-      'noema_session_list',
+    expect(callMock).toHaveBeenNthCalledWith(1, 'noema_session_list', {}, expect.anything())
+    expect(callMock).toHaveBeenNthCalledWith(
+      2,
       'noema_session_create',
+      { sessionId: 'session-1', header: '{"type":"noema.session"}' },
+      expect.anything(),
+    )
+    expect(callMock).toHaveBeenNthCalledWith(
+      3,
       'noema_session_append',
-    ])
+      { sessionId: 'session-1', entry: '{"type":"message"}' },
+      expect.anything(),
+    )
   })
 })

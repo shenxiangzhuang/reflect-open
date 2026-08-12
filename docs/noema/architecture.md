@@ -22,6 +22,14 @@ apps/desktop/src-tauri/src/noema/  Narrow native persistence primitives
 
 Noema changes shared Reflect files only at stable composition points: provider mounting, current-note context, settings registration, reviewed editor proposals, and typed native commands. Editor behavior and design-system components remain upstream code.
 
+## Current implementation
+
+- The existing Reflect desktop and mobile note surfaces mount a collapsible Mentor section without changing Meowdown or editor commands.
+- Mentor and the enabled General Domain Agent run through pi Agent. The transport reuses Reflect's selected provider, API key handling, and provider fetch policy.
+- Mentor can only delegate or stay silent. The Domain Agent has Reflect's existing privacy-filtered search and read tools; neither Agent has note-write, filesystem, or shell access.
+- Each note and Agent role has an independent append-only JSONL session under the operating system's Noema application-data directory.
+- Direct AI edits are not implemented. When edit proposals are added, acceptance must still pass through the ordinary editor.
+
 ## Dependency direction
 
 ```text
@@ -32,12 +40,12 @@ Noema Tauri commands -> app-data session files and OS services
 
 The Agent package must not import React, Tauri, or Reflect UI components. Native commands expose narrow typed capabilities; they do not reproduce Electron's main process or provide general shell access.
 
-## Migration order
+## Migration status
 
-1. Keep the upstream app building unchanged.
-2. Add the isolated Agent package and persistent session adapter.
-3. Integrate Mentor into the existing Reflect right-side surface.
-4. Add settings and reviewable edit proposals.
-5. Apply Noema branding through configuration overlays without renaming upstream internals.
+1. Complete: keep the upstream app and editor behavior intact.
+2. Complete: add the isolated Agent package and persistent session adapter.
+3. Complete: integrate Mentor into existing desktop and mobile note context surfaces.
+4. Next: add Domain Agent settings and reviewable edit proposals when product behavior is specified.
+5. Release work: apply Noema branding, bundle identifiers, and signing through configuration overlays without renaming upstream internals.
 
 Each step must keep upstream editor interactions working and remain mergeable with `upstream/master`.

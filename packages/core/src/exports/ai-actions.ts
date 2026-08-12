@@ -9,6 +9,7 @@ export {
   type AiModelOption,
 } from '../ai/provider-catalog'
 export { aiKeySecretName, aiApiKeyForConfig } from '../ai/secrets'
+export { languageModel } from '../ai/language-model'
 export {
   DEFAULT_OPENAI_COMPATIBLE_BASE_URL,
   DEFAULT_OPENAI_COMPATIBLE_MODEL,

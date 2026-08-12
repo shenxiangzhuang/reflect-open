@@ -12,9 +12,12 @@
   },
   "dependencies": {
     "@earendil-works/pi-agent-core": "^0.80.7",
+    "@earendil-works/pi-ai": "^0.80.7",
+    "ai": "^7.0.37",
     "typebox": "^1.1.38"
   },
   "devDependencies": {
+    "@ai-sdk/provider": "^4.0.3",
     "@ocavue/tsconfig": "^0.7.1",
     "typescript": "~6.0.3",
     "vitest": "^4.1.10"

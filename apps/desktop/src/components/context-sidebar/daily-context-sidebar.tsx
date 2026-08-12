@@ -5,6 +5,7 @@ import { DayCalendar } from './day-calendar'
 import { NoteActionsSection } from './note-actions-section'
 import { PublishedUrlSection } from './published-url-section'
 import { SimilarNotesSection } from './similar-notes-section'
+import { MentorSection } from './mentor-section'
 import { useToday } from '@/lib/use-today'
 import { cn } from '@/lib/utils'
 import { hasMacosTitleBarOverlay } from '@/lib/window-chrome'
@@ -36,6 +37,7 @@ export function DailyContextSidebar({ date }: DailyContextSidebarProps): ReactEl
     >
       <DayCalendar selectedDate={date} today={today} />
       <div className="my-4 space-y-4 pb-4">
+        <MentorSection key={date} path={dailyPath(date)} />
         <NoteActionsSection path={dailyPath(date)} />
         <DailyEventsSection date={date} />
         <PublishedUrlSection path={dailyPath(date)} />

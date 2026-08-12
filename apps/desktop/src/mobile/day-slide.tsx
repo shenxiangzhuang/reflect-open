@@ -7,6 +7,7 @@ import { IncomingBacklinks } from '@/mobile/incoming-backlinks'
 import { MOBILE_CONTENT_GUTTER } from '@/mobile/mobile-content-gutter'
 import { useScrollRestore } from '@/mobile/use-scroll-restore'
 import { useSettings } from '@/providers/settings-provider'
+import { MentorSection } from '@/components/context-sidebar/mentor-section'
 
 interface DaySlideProps {
   /** The slide's ISO day — its daily note path and scroll-memory key. */
@@ -137,6 +138,11 @@ export function DaySlide({
             desktop panel; a daily-note backlink swipes the carousel to that
             date rather than pushing a screen. */}
         <IncomingBacklinks path={dailyPath(day)} className={cn(MOBILE_CONTENT_GUTTER, 'pb-4')} />
+        {selected ? (
+          <div className={cn(MOBILE_CONTENT_GUTTER, 'pb-8')}>
+            <MentorSection key={day} path={dailyPath(day)} />
+          </div>
+        ) : null}
       </div>
     </div>
   )
