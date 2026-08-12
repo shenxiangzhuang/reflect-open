@@ -1,4 +1,12 @@
-# Reflect
+# Noema
+
+Noema is rebuilding its local Markdown notes and per-note AI Mentor on the complete open-source Reflect experience. The fork keeps upstream history and MIT attribution so Reflect updates can continue to merge cleanly. See [Noema architecture](docs/noema/architecture.md) and [fork management](docs/upstream/reflect-fork-management.md).
+
+The current Noema branch adds a per-note Mentor on desktop and mobile. Mentor uses the configured Reflect AI provider, delegates answers to an independent Domain Agent, and persists Agent sessions outside the Markdown graph.
+
+The upstream Reflect documentation follows while the product migration is in progress.
+
+## Reflect foundation
 
 Plain-file notes for Mac and iPhone: daily notes, wiki links, local search,
 and optional AI over your own Markdown.
@@ -39,6 +47,8 @@ another git remote are connected directly by the user.
   for scripts and agents. See [docs/cli.md](docs/cli.md).
 
 ## Install
+
+Noema does not publish signed binaries yet. The downloads below are unmodified upstream Reflect releases and do not include Noema's Mentor; build this fork from source to run Noema.
 
 1. **Install the Mac app.** Download the latest release for your Mac:
    - **Stable:** [Apple silicon (M-series)](https://github.com/team-reflect/reflect-open/releases/latest/download/Reflect_aarch64.dmg) · [Intel](https://github.com/team-reflect/reflect-open/releases/latest/download/Reflect_x86_64.dmg)
@@ -96,8 +106,8 @@ Prerequisites:
 - Xcode Command Line Tools
 
 ```bash
-git clone https://github.com/team-reflect/reflect-open.git
-cd reflect-open
+git clone https://github.com/shenxiangzhuang/reflect-open.git noema
+cd noema
 corepack enable
 pnpm install
 pnpm tauri dev

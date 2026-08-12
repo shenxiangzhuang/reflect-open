@@ -11,6 +11,7 @@ export default defineConfig({
       './apps/extension',
       './packages/core/vitest.*.config.ts',
       './packages/db',
+      './packages/noema-agent',
       './packages/utils',
     ],
   },

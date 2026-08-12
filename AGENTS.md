@@ -6,6 +6,19 @@ This document helps AI agents and automated systems interact with the Reflect re
 
 Reflect is a modern note‑taking tool with a TypeScript codebase. This repo contains Reflect V2, a rewrite of the original Reflect code-base to make it offline-first, markdown backed, and open source.
 
+### Noema fork
+
+This repository is the Noema fork of Reflect. Noema keeps Reflect's complete editor and navigation UX while adding a per-note Mentor that routes work to independent Domain Agents.
+
+- Read [Noema architecture](docs/noema/architecture.md) before changing Agent behavior or integration points.
+- Read [Reflect fork management](docs/upstream/reflect-fork-management.md) before syncing upstream or changing shared Reflect code.
+- Every upstream sync updates [the sync log](docs/upstream/reflect-sync-log.md) in the same pull request.
+- Every user-visible Noema change updates the root [CHANGELOG](CHANGELOG.md) under `Unreleased`.
+- Keep Noema code in its own package and app integration directory. Shared editor fixes belong upstream whenever possible.
+- Mentor only routes and coordinates. Domain Agents produce substantive answers through read-only note tools.
+- Agent sessions are separate durable interaction records. They never become note, backlink, tag, or graph facts.
+- AI edits remain reviewable proposals until the user explicitly applies them through the normal editor path.
+
 ### Product Principles
 
 Drawn from the product docs — read these for deeper context:

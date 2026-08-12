@@ -13,6 +13,9 @@
   },
   "references": [
     {
+      "path": "../../packages/noema-agent/tsconfig.json"
+    },
+    {
       "path": "../../packages/core/tsconfig.json"
     },
     {

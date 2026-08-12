@@ -5,6 +5,7 @@ import { IncomingBacklinks } from '@/mobile/incoming-backlinks'
 import { MOBILE_CONTENT_GUTTER } from '@/mobile/mobile-content-gutter'
 import { MobileScreenHeader } from '@/mobile/screen-header'
 import { NoteActionsMenu } from '@/mobile/note-actions-menu'
+import { MentorSection } from '@/components/context-sidebar/mentor-section'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/routing/router'
 
@@ -61,6 +62,9 @@ export function MobileNote({ path }: { path: string }): ReactElement {
             desktop panel; a daily-note backlink opens the Daily surface at
             that date rather than pushing another note screen. */}
         <IncomingBacklinks path={path} className={cn(MOBILE_CONTENT_GUTTER, 'pb-4')} />
+        <div className={cn(MOBILE_CONTENT_GUTTER, 'pb-8')}>
+          <MentorSection key={path} path={path} />
+        </div>
       </main>
     </div>
   )
