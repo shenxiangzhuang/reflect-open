@@ -29,6 +29,7 @@ mod graph_gitignore;
 mod icloud;
 mod link_preview;
 mod menu;
+mod noema;
 mod quit;
 mod recents;
 mod secrets;
@@ -315,6 +316,9 @@ pub fn run() {
             recents::forget_recent,
             settings::settings_load,
             settings::settings_save,
+            noema::noema_session_list,
+            noema::noema_session_create,
+            noema::noema_session_append,
             skill::skill_status,
             skill::skill_install,
             skill::skill_uninstall,

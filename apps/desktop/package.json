@@ -27,6 +27,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@meowdown/core": "^0.65.1",
     "@meowdown/react": "^0.65.1",
+    "@noema/agent": "workspace:*",
     "@ocavue/utils": "^1.7.0",
     "@reflect/core": "workspace:*",
     "@reflect/db": "workspace:*",

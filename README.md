@@ -1,4 +1,10 @@
-# Reflect
+# Noema
+
+Noema is rebuilding its local Markdown notes and per-note AI Mentor on the complete open-source Reflect experience. The fork keeps upstream history and MIT attribution so Reflect updates can continue to merge cleanly. See [Noema architecture](docs/noema/architecture.md) and [fork management](docs/upstream/reflect-fork-management.md).
+
+The upstream Reflect documentation follows while the product migration is in progress.
+
+## Reflect foundation
 
 Plain-file notes for Mac and iPhone: daily notes, wiki links, local search,
 and optional AI over your own Markdown.
